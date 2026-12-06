@@ -1,0 +1,13 @@
+GESTOR DE CREACIÓN DE CLIENTES · PAQUETE PARA GITHUB
+
+Archivo principal: index.html
+Versión: 2.2
+
+La aplicación sigue siendo local de prueba. No tiene base de datos central ni sincronización entre dispositivos.
+No cargar documentos reales ni datos confidenciales en una publicación pública.
+
+Respaldos:
+- _respaldo/V2_1/: versión anterior inmediata.
+- _respaldo/ORIGINAL/: archivo original preservado.
+
+Consulta README.md para publicar con GitHub Pages.
