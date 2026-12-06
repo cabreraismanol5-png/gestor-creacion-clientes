@@ -1,8 +1,8 @@
-GESTOR DE CREACIÓN DE CLIENTES · V2.4 SUPABASE
+GESTOR DE CREACIÓN DE CLIENTES · V2.5 SUPABASE
 
 CONTENIDO
 - Gestor_Creacion_Clientes_V2.html: aplicación web para Android/Chrome.
-- SUPABASE_ESQUEMA_V2_4.sql: tablas, permisos RLS, aprobación de usuarios y almacenamiento privado de PDF.
+- SUPABASE_ESQUEMA_V2_5.sql: tablas, permisos RLS, aprobación de usuarios y almacenamiento privado de PDF.
 - RESPALDO_ORIGINAL y RESPALDO_V2_1: versiones anteriores conservadas.
 
 ANTES DE USAR
@@ -11,7 +11,7 @@ No se puede comprobar la conexión contra tu proyecto real desde este ZIP porque
 
 PASO 1 · EJECUTAR EL SQL
 1. Abre Supabase > SQL Editor.
-2. Abre SUPABASE_ESQUEMA_V2_4.sql y copia todo su contenido al SQL Editor.
+2. Abre SUPABASE_ESQUEMA_V2_5.sql y copia todo su contenido al SQL Editor.
 3. Ejecuta el script.
 4. IMPORTANTE: el script crea la tabla privada private.bootstrap_guard, pero no crea automáticamente el secreto inicial.
 5. Genera una clave larga y única que solo tú conozcas. En SQL Editor ejecuta esta sentencia, sustituyendo el texto de ejemplo por tu propia clave (conserva las comillas simples):
@@ -55,3 +55,12 @@ SEGURIDAD
 - En la aplicación usa solo Project URL + Publishable/anon key.
 - Nunca copies la clave service_role al HTML, a GitHub ni a este ZIP.
 - Mantén privado el secreto de configuración inicial.
+
+
+CAMBIOS V2.5 (REVISIÓN INICIAL)
+- Se corrigió un error de orden en el SQL: registration_requests se crea antes de ejecutar ALTER TABLE sobre esa tabla. En la V2.4, una instalación nueva podía detenerse en ese punto.
+- Se actualizó la identificación de versión de la aplicación y del esquema.
+- Se conservaron intactos los respaldos históricos incluidos en el ZIP.
+
+IMPORTANTE
+Esta revisión corrige el bloqueo de instalación SQL identificado al inspeccionar el paquete. No sustituye la prueba de integración contra el proyecto real de Supabase. Antes de publicar, deben probarse en un proyecto de prueba el alta del administrador, registro, autorización/rechazo, permisos por rol, carga/lectura/eliminación de PDF y recuperación de sesión.
