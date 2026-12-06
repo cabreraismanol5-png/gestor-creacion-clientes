@@ -1,0 +1,57 @@
+GESTOR DE CREACIÓN DE CLIENTES · V2.4 SUPABASE
+
+CONTENIDO
+- Gestor_Creacion_Clientes_V2.html: aplicación web para Android/Chrome.
+- SUPABASE_ESQUEMA_V2_4.sql: tablas, permisos RLS, aprobación de usuarios y almacenamiento privado de PDF.
+- RESPALDO_ORIGINAL y RESPALDO_V2_1: versiones anteriores conservadas.
+
+ANTES DE USAR
+Esta versión incorpora autenticación Supabase con correo electrónico + nombre de usuario + contraseña; perfiles y solicitudes centrales; autorización/rechazo únicamente por el administrador principal; y expedientes PDF en el bucket privado de Supabase Storage.
+No se puede comprobar la conexión contra tu proyecto real desde este ZIP porque la URL y la clave pertenecen a tu cuenta. Debes completar los pasos de configuración siguientes.
+
+PASO 1 · EJECUTAR EL SQL
+1. Abre Supabase > SQL Editor.
+2. Abre SUPABASE_ESQUEMA_V2_4.sql y copia todo su contenido al SQL Editor.
+3. Ejecuta el script.
+4. IMPORTANTE: el script crea la tabla privada private.bootstrap_guard, pero no crea automáticamente el secreto inicial.
+5. Genera una clave larga y única que solo tú conozcas. En SQL Editor ejecuta esta sentencia, sustituyendo el texto de ejemplo por tu propia clave (conserva las comillas simples):
+
+insert into private.bootstrap_guard(id,secret_hash)
+values(true, encode(extensions.digest('PON_AQUI_TU_CLAVE_UNICA_LARGA','sha256'),'hex'));
+
+Guarda esa clave: la escribirás una sola vez en la pantalla de creación del administrador principal. No la compartas.
+
+PASO 2 · AJUSTAR AUTENTICACIÓN
+En Supabase > Authentication > Providers > Email:
+- Para crear el primer administrador desde la aplicación, desactiva temporalmente la confirmación obligatoria del correo electrónico, de modo que el primer registro reciba sesión y pueda completar la función de configuración inicial.
+- Después de crear el administrador, puedes volver a activar la confirmación de correo para los registros siguientes, según prefieras.
+- No publiques el enlace de la aplicación antes de crear el administrador principal.
+
+PASO 3 · ABRIR LA APLICACIÓN
+1. Abre Gestor_Creacion_Clientes_V2.html en Chrome.
+2. Pulsa el botón “Supabase” en la pantalla de acceso.
+3. Pega la Project URL y la clave Publishable (o anon) de tu proyecto. NUNCA uses service_role.
+4. Guarda la conexión.
+5. En la configuración inicial escribe nombre completo, correo, usuario, el secreto de configuración que creaste en SQL y contraseña. Crea el administrador.
+6. El secreto inicial se consume y se elimina al crear el administrador; no se podrá volver a usar.
+
+USUARIOS Y PERMISOS
+- Los vendedores y futuros supervisores se registran con nombre completo, correo, nombre de usuario y contraseña.
+- Las cuentas nuevas quedan pendientes.
+- Solo el administrador principal puede aprobar o rechazar y elegir si una cuenta será vendedor o supervisor.
+- Los supervisores no tienen botones ni permisos para aprobar/rechazar usuarios.
+- Para crear un supervisor, esa persona se registra y el administrador la aprueba seleccionando “Autorizar supervisor”.
+
+EXPEDIENTES
+Los PDF se cargan al bucket privado expedientes-pdf y los metadatos se guardan en public.expedientes. El acceso depende de las políticas RLS: el vendedor ve sus propios expedientes; supervisor y administrador pueden consultar los expedientes según las reglas del sistema.
+
+LIMITACIONES CONOCIDAS DE ESTA ENTREGA
+- La conexión real debe probarse con tu proyecto Supabase después de ejecutar el SQL y guardar URL/clave. La app necesita conexión a Internet para cargar Supabase JS desde CDN.
+- El historial de actividad y algunos datos de interfaz heredados todavía usan almacenamiento local del navegador; no se consideran sincronización central.
+- Los datos guardados previamente en el navegador por versiones anteriores no se migran automáticamente a Supabase. Se conservan los archivos originales dentro de este ZIP como respaldo.
+- Esta versión no incluye una función de correo de invitación para crear cuentas desde el panel: el futuro supervisor se registra y el administrador lo aprueba.
+
+SEGURIDAD
+- En la aplicación usa solo Project URL + Publishable/anon key.
+- Nunca copies la clave service_role al HTML, a GitHub ni a este ZIP.
+- Mantén privado el secreto de configuración inicial.

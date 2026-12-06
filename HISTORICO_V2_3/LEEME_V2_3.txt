@@ -1,0 +1,39 @@
+GESTOR DE CREACIÓN DE CLIENTES · PAQUETE DE PREPARACIÓN V2.3
+==============================================================
+
+CONTENIDO
+- Gestor_Creacion_Clientes_V2.html: aplicación V2.2 original sin cambios funcionales.
+- RESPALDO_ORIGINAL/: respaldo recibido.
+- RESPALDO_V2_1/: respaldo recibido.
+- SUPABASE_ESQUEMA_INICIAL.sql: esquema inicial de base de datos, permisos y almacenamiento privado.
+- LEEME_V2_3.txt: próximos pasos.
+
+ESTADO REAL
+Este paquete prepara la estructura del backend, pero TODAVÍA NO conecta la aplicación
+HTML con Supabase. No se debe presentar como sincronización ya terminada. La app V2.2
+sigue usando localStorage e IndexedDB hasta completar la migración de autenticación,
+usuarios, expedientes, PDF e historial.
+
+PASO SIGUIENTE
+1. En Supabase, abre SQL Editor > New query.
+2. Abre SUPABASE_ESQUEMA_INICIAL.sql, copia su contenido y ejecútalo.
+3. Confirma que las tablas profiles, registration_requests, expedientes y activity_logs
+   aparecen en Table Editor, y que existe el bucket privado expedientes-pdf.
+4. Comparte en el chat el Project URL (API URL) y la Publishable key. Son los valores
+   públicos de conexión del proyecto; NUNCA compartas la contraseña de la base de datos,
+   una Secret key ni una service_role key.
+
+REGLAS QUE IMPLEMENTA EL ESQUEMA
+- La primera cuenta autenticada puede reclamar el rol de administrador inicial una sola vez.
+- Las solicitudes nuevas quedan pendientes.
+- Solo el administrador principal puede aprobar o rechazar solicitudes.
+- Solo el administrador principal puede crear supervisores.
+- El vendedor solo puede consultar sus expedientes.
+- Supervisor y administrador pueden consultar expedientes de todos los vendedores.
+- Los PDF se guardan en un bucket privado y tienen límite de 25 MB.
+
+IMPORTANTE
+Antes de poner la app en producción hay que terminar y probar la conexión del HTML,
+el inicio de sesión de Supabase Auth, las solicitudes, las aprobaciones, la carga/lectura
+de PDF y la migración de datos locales. No borres el almacenamiento del navegador ni
+el ZIP original durante las pruebas.
