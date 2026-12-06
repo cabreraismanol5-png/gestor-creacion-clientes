@@ -1,13 +1,26 @@
-GESTOR DE CREACIÓN DE CLIENTES · PAQUETE PARA GITHUB
+GESTOR DE CREACIÓN DE CLIENTES · V2.5 · PUBLICACIÓN GITHUB PAGES
 
-Archivo principal: index.html
-Versión: 2.2
+CONTENIDO DE ESTA ENTREGA LIMPIA
+- index.html: aplicación web V2.5. Es el único archivo HTML y punto de entrada de GitHub Pages.
+- SUPABASE_ESQUEMA_V2_5.sql: esquema, funciones y políticas de Supabase para V2.5.
+- LEEME.txt: instrucciones de configuración y publicación.
 
-La aplicación sigue siendo local de prueba. No tiene base de datos central ni sincronización entre dispositivos.
-No cargar documentos reales ni datos confidenciales en una publicación pública.
+PUBLICACIÓN EN GITHUB
+1. Descomprime este ZIP.
+2. En el repositorio, sube el CONTENIDO de esta carpeta a la raíz de la rama/carpeta que usa GitHub Pages.
+3. Confirma los cambios (Commit changes).
+4. Verifica que GitHub Pages esté configurado para publicar desde la raíz (/) de la rama elegida.
+5. Abre la URL publicada. Si el navegador muestra una versión anterior, realiza una recarga forzada o prueba en una ventana privada.
 
-Respaldos:
-- _respaldo/V2_1/: versión anterior inmediata.
-- _respaldo/ORIGINAL/: archivo original preservado.
+IMPORTANTE SOBRE EL ARCHIVO DE ENTRADA
+GitHub Pages utiliza index.html como entrada habitual. Esta entrega renombra el HTML principal V2.5 a index.html; no incluye un segundo HTML de la aplicación. No mantengas otro index.html antiguo en la misma raíz.
 
-Consulta README.md para publicar con GitHub Pages.
+CONFIGURACIÓN DE SUPABASE
+Esta aplicación requiere tu propio proyecto Supabase. Al abrirla, pulsa “Supabase” y configura Project URL y clave Publishable/anon. Nunca uses ni publiques service_role.
+Ejecuta SUPABASE_ESQUEMA_V2_5.sql en Supabase SQL Editor y sigue las instrucciones de seguridad para crear el secreto inicial del administrador. No publiques el enlace antes de crear el administrador principal.
+
+NOTAS
+- Esta entrega no incluye copias históricas ni carpetas de respaldo; el ZIP V2.5 original se conserva aparte como respaldo.
+- La URL y la clave de Supabase no se incrustan en el HTML: se configuran desde la pantalla de conexión y se guardan localmente en el navegador.
+- La conexión real, el alta del administrador, registro, aprobación/rechazo, permisos por rol y carga/lectura/eliminación de PDF deben probarse con tu proyecto Supabase.
+- Se requiere Internet para cargar la librería Supabase JS desde CDN.
